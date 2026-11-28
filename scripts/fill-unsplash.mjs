@@ -79,6 +79,27 @@ async function reportDownloads(picked, results, request, downloaded) {
   return true;
 }
 
+function downloadLocation(entry) {
+  const ixid = new URL(entry.url).searchParams.get('ixid');
+  const location = new URL(`${API}/photos/${entry.id}/download`);
+  if (ixid) location.searchParams.set('ixid', ixid);
+  return location.toString();
+}
+
+async function backfillDownloads(found, store, request, downloaded) {
+  for (const entries of Object.values(found)) {
+    for (const entry of entries) {
+      if (downloaded.has(entry.id)) continue;
+      const response = await request(downloadLocation(entry));
+      if (!response.data) return false;
+      downloaded.add(entry.id);
+    }
+    store.downloads = [...downloaded];
+    await writeJson(CACHE, store);
+  }
+  return true;
+}
+
 async function main() {
   if (existsSync('.env')) process.loadEnvFile('.env');
   const key = process.env.UNSPLASH_ACCESS_KEY;
@@ -108,6 +129,12 @@ async function main() {
       names[number] && (!only || only.has(number)) && commonsCount(number) < below && needsFill(number),
   );
   console.log(`${todo.length} sites need Unsplash photos`);
+
+  if (!(await backfillDownloads(found, store, request, downloaded))) {
+    console.log('Rate limit reached. Run again later to continue.');
+    process.exitCode = EXIT_RATE_LIMITED;
+    return;
+  }
 
   let filled = 0;
   let limited = false;
