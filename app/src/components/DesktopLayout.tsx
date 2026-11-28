@@ -4,6 +4,8 @@ import { BASEMAPS } from '../lib/basemaps.ts';
 import type { Explorer } from '../lib/useExplorer.ts';
 import { Attribution } from './Attribution.tsx';
 import { DataStatus } from './DataStatus.tsx';
+import { GithubLink } from './GithubLink.tsx';
+import { LabsBrand } from './LabsBrand.tsx';
 import { DetailCard } from './DetailCard.tsx';
 import { hasStripExtras, StripExtras, StripFilters, StripTypes } from './ExplorerControls.tsx';
 import { ExplorerDialogs } from './ExplorerDialogs.tsx';
@@ -68,15 +70,21 @@ export function DesktopLayout({ explorer, mapRef, searchRef }: DesktopLayoutProp
           <ListBody explorer={explorer} />
         </div>
 
-        <footer className="flex items-center justify-between gap-2 border-t border-line px-4 py-2.5">
-          <p className="text-xs text-muted">Data: UNESCO · Wikidata</p>
-          <button
-            type="button"
-            onClick={() => explorer.setAboutOpen(true)}
-            className="focus-ring rounded text-xs text-muted underline decoration-line underline-offset-2 hover:text-ink"
-          >
-            About this project
-          </button>
+        <footer className="border-t border-line px-4 pb-4 pt-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs text-muted">Data: UNESCO · Wikidata</p>
+            <button
+              type="button"
+              onClick={() => explorer.setAboutOpen(true)}
+              className="focus-ring rounded text-xs text-muted underline decoration-line underline-offset-2 hover:text-ink"
+            >
+              About this project
+            </button>
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <LabsBrand />
+            <GithubLink />
+          </div>
         </footer>
       </aside>
 

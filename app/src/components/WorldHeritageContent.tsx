@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { LabsBrand } from './LabsBrand.tsx';
 
 const CHIP =
   'focus-ring inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink transition hover:bg-canvas lg:min-h-8';
@@ -46,6 +47,10 @@ export function IntroPane() {
       <div className="mt-5 flex flex-wrap gap-2">
         <ChipLink href="https://whc.unesco.org/en/convention">The Convention</ChipLink>
         <ChipLink href="https://www.unesco.org/en/world-heritage">UNESCO World Heritage</ChipLink>
+      </div>
+      <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+        <p className="text-xs text-muted">Built by</p>
+        <LabsBrand className="h-[23px]" />
       </div>
     </div>
   );

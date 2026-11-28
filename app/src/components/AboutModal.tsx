@@ -1,3 +1,4 @@
+import { LabsBrand } from './LabsBrand.tsx';
 import { Modal } from './Modal.tsx';
 
 const LINKS = [
@@ -79,6 +80,10 @@ export function AboutModal({ open, onClose }: { open: boolean; onClose: () => vo
           </dt>
           <dd>This dialog</dd>
         </dl>
+      </div>
+      <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+        <p className="text-xs text-muted">Built by</p>
+        <LabsBrand className="h-[23px]" />
       </div>
     </Modal>
   );
