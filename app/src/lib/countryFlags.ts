@@ -1,4 +1,3 @@
-/** ISO 3166-1 alpha-2 codes for the country names UNESCO uses. */
 const ISO: Record<string, string> = {
   Afghanistan: 'AF',
   Albania: 'AL',
@@ -175,7 +174,6 @@ const ISO: Record<string, string> = {
   Zimbabwe: 'ZW',
 };
 
-/** The lowercase ISO code flag-icons uses for a UNESCO country name, or null when there is no flag. */
 export function countryFlagCode(name: string): string | null {
   return ISO[name]?.toLowerCase() ?? null;
 }

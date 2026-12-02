@@ -1,4 +1,3 @@
-import { countryFlagCode } from '../lib/countryFlags.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import {
@@ -17,6 +16,7 @@ import type { Site } from '../lib/types.ts';
 import { formatDistance } from '../lib/geo.ts';
 import type { NearbySite } from '../lib/geo.ts';
 import { criteriaFromCodes } from '../lib/criteria.ts';
+import { countryFlagCode } from '../lib/countryFlags.ts';
 import { TYPE_INK, TYPE_LABEL, TYPE_TINT, directionsUrl, formatNumber, unescoUrl } from '../lib/utils.ts';
 import { DangerNote } from './DangerNote.tsx';
 import { SiteDescription } from './SiteDescription.tsx';
@@ -44,7 +44,6 @@ interface SiteDetailProps {
   newFromYear?: number;
 }
 
-/** National flag shown before a country name; decorative, the name is always beside it. */
 function Flag({ name }: { name: string }) {
   const code = countryFlagCode(name);
   return code ? <span aria-hidden="true" className={`fi fi-${code} mr-1.5 rounded-[2px]`} /> : null;
