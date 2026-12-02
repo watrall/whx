@@ -106,7 +106,7 @@ export function GuidePane({ onAbout }: { onAbout: () => void }) {
       <p className="mt-2">
         At the same time, a second movement grew out of nature conservation. In 1965, a White House conference
         in Washington proposed a "World Heritage Trust" to protect outstanding natural and scenic areas
-        alongside historic sites. In 1978, the International Union for Conservation of Nature put similar
+        alongside historic sites. In 1968, the International Union for Conservation of Nature put similar
         proposals to its members. The result was the UN Conference on the Human Environment in Stockholm in
         1972. These two threads, the protection of the natural world and the protection of the cultural world,
         would come together in one treaty.
