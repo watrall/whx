@@ -29,15 +29,15 @@ export function IntroPane() {
       <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
         <li>
           The World Heritage List records places that the World Heritage Committee has judged to have
-          "outstanding universal value": significance so exceptional that it crosses national borders and
-          matters to present and future generations of all humanity. It now includes more than 1,200 cultural,
-          natural, and mixed sites in over 170 countries.
+          "outstanding universal value," significance so exceptional that it crosses national borders and
+          matters to present and future generations. The list now includes more than 1,200 cultural, natural,
+          and mixed sites in over 170 countries.
         </li>
         <li>
           A site can be listed only if the country where it lies nominates it and consents to its listing. It
-          is then listed under one or more of ten criteria, six cultural and four natural. The criteria say
-          what makes each site outstanding, so two sites that look alike may be on the List for very different
-          reasons.
+          is then listed under one or more of ten criteria, six cultural and four natural. The criteria
+          determine what makes each site outstanding, so two sites that look alike may be on the List for very
+          different reasons.
         </li>
         <li>
           Listing recognizes a place as heritage that belongs to all the peoples of the world, and the
@@ -72,117 +72,301 @@ export function GuidePane({ onAbout }: { onAbout: () => void }) {
   return (
     <section className="pb-1 pr-1">
       <p className="text-[15px] leading-relaxed text-ink">
-        UNESCO describes heritage as "our legacy from the past, what we live with today, and what we pass on
-        to future generations." The World Heritage List applies that idea through an international treaty. It
-        names places of outstanding value to humanity, and the countries that hold them pledge to protect
-        them.
+        The World Heritage List is the best-known result of the 1972 Convention Concerning the Protection of
+        the World Cultural and Natural Heritage. The core idea of the 1972 Convention is that there are a
+        small number of places that are not only valuable and important to the countries that hold them, but
+        to all of humanity. These sites are so important that their protection and preservation should be
+        everyone's concern.
       </p>
 
-      <Heading>Why the list exists</Heading>
+      <Heading>From Abu Simbel to a Treaty</Heading>
       <p className="mt-1.5">
-        Efforts to protect heritage internationally began after the First World War. The decision to build the
-        Aswan High Dam in Egypt made the need urgent, because the dam would have flooded the valley containing
-        the temples of Abu Simbel. After an appeal from Egypt and Sudan, UNESCO launched a safeguarding
-        campaign in 1959. The temples of Abu Simbel and Philae were taken apart, moved to dry ground and
-        rebuilt. The campaign cost about US$80 million, and some 50 countries paid half of it.
+        In the 1950s, Egypt began the construction of the Aswan High Dam. While providing massive amounts of
+        hydroelectric power to the country, the reservoir that would be created would submerge thousands of
+        historic and archaeological sites along the Nile valley in Egyptian and Sudanese Nubia. The most
+        prominent of these sites was the mortuary temple of Ramses II at Abu Simbel, Egypt. In order to
+        protect the site, Egypt and Sudan asked UNESCO for help to protect the temple against the rising
+        waters created by the construction of the Aswan High Dam. In 1959 the international community launched
+        an unprecedented campaign to not only save the temple at Abu Simbel, but to document, preserve, and
+        protect all of the thousands of other archaeological and historic sites that would be forever lost
+        under the waters of what became known as Lake Nasser. Engineers, architects, and stonemasons cut the
+        Abu Simbel temples into blocks and reassembled them on higher ground. The temples of Philae were later
+        moved to a nearby island. Thousands of archaeological and historic sites were excavated, documented,
+        and preserved. The Nubian Campaign, as it came to be called, lasted 20 years and was paid for by more
+        than 50 countries and cost more than US$80 million.
       </p>
       <p className="mt-2">
-        That campaign led to others, including Venice and its Lagoon, the ruins at Moenjodaro in Pakistan and
-        the Borobudur temples in Indonesia. A separate line of thinking came from conservation. A 1965 White
-        House conference in Washington called for a "World Heritage Trust" to protect natural and scenic areas
-        as well as historic sites, and in 1968 the International Union for Conservation of Nature made similar
-        proposals. The 1972 Convention brought the two movements together in one text.
+        The Nubian Campaign proved the idea of collective, world heritage. Nations were willing to invest
+        money to save sites of cultural importance that were outside their own borders. People had been
+        discussing international protection of heritage since the end of the First World War, and the Nubian
+        Campaign turned the idea into practice. The success of the Nubian Campaign led UNESCO to mount similar
+        campaigns to protect and preserve heritage in Venice, Moenjodaro in Pakistan, and Borobudur in
+        Indonesia.
+      </p>
+      <p className="mt-2">
+        At the same time, a second movement grew out of nature conservation. In 1965, a White House conference
+        in Washington proposed a "World Heritage Trust" to protect outstanding natural and scenic areas
+        alongside historic sites. In 1978, the International Union for Conservation of Nature put similar
+        proposals to its members. The result was the UN Conference on the Human Environment in Stockholm in
+        1972. These two threads, the protection of the natural world and the protection of the cultural world,
+        would come together in one treaty.
       </p>
 
       <Heading>The 1972 Convention</Heading>
       <p className="mt-1.5">
-        UNESCO's General Conference adopted the Convention in Paris on 16 November 1972. It entered into force
-        on 17 December 1975. Its distinctive feature is that it treats nature conservation and the
-        preservation of cultural sites together, recognizing how people interact with nature and the need to
-        keep the two in balance.
+        In 1972, UNESCO's General Conference adopted the Convention Concerning the Protection of the World
+        Cultural and Natural Heritage in Paris on 16 November at the 17th annual session of the UNESCO General
+        Conference. After all parties had ratified the treaty, it came into force on 17 December 1975. The
+        treaty now has 196 state signatories. Liechtenstein is the only United Nations member state that is
+        not a party to the treaty.
       </p>
       <p className="mt-2">
-        The Convention sets out which kinds of places can be considered and what the countries that join it,
-        known as States Parties, take on. Each pledges to conserve the sites on its territory and to protect
-        its national heritage more broadly. The duty of identifying, protecting and passing on heritage falls
-        primarily on the country where it lies, and the international community cooperates in that protection.
-        Countries report regularly to the World Heritage Committee on the condition of their sites. The
-        Convention also set up the World Heritage Fund, which pays for technical help, training and emergency
-        assistance. Today, 196 countries adhere to it.
+        Two critical ideas run through the Convention. The first is that cultural and natural heritage belong
+        in the same framework. A temple and a coral reef can be held to the same standard and protected by the
+        same system. The second idea is that of a division of responsibility for the preservation and
+        protection of cultural and natural heritage. Each country maintains sovereignty over the sites of
+        heritage in their own territory and carries the main responsibility of caring for that heritage. Other
+        countries agree to help in the protection and preservation of that heritage, and to avoid anything
+        that would deliberately damage heritage elsewhere. The Convention calls this dual responsibility
+        "world heritage." The absolute critical distinction in the Convention's use of the term "world
+        heritage" is that the world shares in the responsibility for these sites, not ownership over them.
       </p>
 
-      <Heading>How a site gets listed</Heading>
-      <ol className="mt-1.5 list-decimal space-y-1.5 pl-5">
-        <li>
-          A country first draws up a Tentative List of the sites on its territory that it considers suitable.
-          Under the 2025 Operational Guidelines, a site must be on that list, and have had a preliminary
-          assessment, before a nomination counts as complete.
-        </li>
-        <li>
-          The country then prepares a nomination showing that the place has outstanding universal value and
-          meets at least one of the selection criteria. You can filter this map by those criteria.
-        </li>
-        <li>
-          Independent advisory bodies evaluate the nomination: ICOMOS for cultural sites, IUCN for natural
-          sites, and both for mixed sites.
-        </li>
-        <li>
-          The World Heritage Committee decides, at its yearly session, whether to inscribe the site, refer it
-          back for more information, defer it or decline it. Inscription requires the country's consent, and
-          the Committee must consult the country before refusing a request.
-        </li>
-      </ol>
-      <p className="mt-2">
-        Absence from the list does not mean a place lacks value. Article 12 of the Convention says that a
-        property that has not been listed may still have outstanding universal value for purposes other than
-        those resulting from listing.
+      <Heading>Who runs the system</Heading>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+        <dt className="font-medium text-ink">States Parties</dt>
+        <dd>
+          The countries that have joined the Convention. Each decides what to nominate from its own territory
+          and cannot nominate places in another country. Once a site is listed, the country remains
+          responsible for it and reports on its condition.
+        </dd>
+        <dt className="font-medium text-ink">General Assembly</dt>
+        <dd>
+          All the States Parties together. The Assembly meets every two years, elects the Committee, and
+          decides how much each country pays into the World Heritage Fund.
+        </dd>
+        <dt className="font-medium text-ink">World Heritage Committee</dt>
+        <dd>
+          Twenty-one countries elected by the Assembly. They meet once a year and make the List's decisions:
+          which sites go on, which go on the Danger List, and which come off. The Convention allows six-year
+          terms, but most members step down after four so that other countries can serve.
+        </dd>
+        <dt className="font-medium text-ink">World Heritage Centre</dt>
+        <dd>
+          The office within UNESCO, in Paris, that runs the system day to day. It handles nominations,
+          prepares the Committee's meetings and advises governments.
+        </dd>
+        <dt className="font-medium text-ink">Advisory Bodies</dt>
+        <dd>
+          Three independent expert organizations. ICOMOS reviews cultural sites and IUCN reviews natural ones,
+          and both also monitor sites that are already listed. ICCROM advises on conserving cultural property
+          and on training.
+        </dd>
+      </dl>
+
+      <Heading>The standard: outstanding universal value</Heading>
+      <p className="mt-1.5">
+        Every listing rests on one judgment: whether a place has "outstanding universal value." The
+        Operational Guidelines, the Committee's working rules, describe this as significance so exceptional
+        that it transcends national boundaries and matters to all of humanity, now and in the future. The bar
+        is set high on purpose. It is not enough for a place to be important to its country, beautiful, or
+        deeply loved. A nomination has to clear three hurdles:
       </p>
+      <ul className="mt-1.5 list-disc space-y-1.5 pl-5 marker:text-muted">
+        <li>
+          <span className="font-medium text-ink">Criteria.</span> The place must meet at least one of the ten
+          criteria listed below.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Condition.</span> Enough of the place must survive, intact
+          and over a large enough area, to carry its significance. Cultural sites must also be authentic:
+          their materials, design, setting, uses and traditions must credibly express the values claimed for
+          them.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Care.</span> The place must be protected by law and managed
+          in a way that will sustain its value.
+        </li>
+      </ul>
+      <p className="mt-2">
+        When the Committee inscribes a site, it adopts a Statement of Outstanding Universal Value setting out
+        exactly why the site was listed. Later decisions about the site are measured against that statement,
+        whether the question is a proposed building or a place on the Danger List.
+      </p>
+
+      <Heading>The ten criteria</Heading>
+      <p className="mt-1.5">
+        Six criteria are cultural and four are natural. Most sites qualify under more than one, and you can
+        filter the map by any of them.
+      </p>
+      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
+        <dt className="font-medium tabular-nums text-ink">(i)</dt>
+        <dd>Represents a masterpiece of human creative genius.</dd>
+        <dt className="font-medium tabular-nums text-ink">(ii)</dt>
+        <dd>
+          Shows an important exchange of human values over time or within a region, as seen in architecture,
+          technology, monumental art, town planning or landscape design.
+        </dd>
+        <dt className="font-medium tabular-nums text-ink">(iii)</dt>
+        <dd>
+          Bears unique or exceptional witness to a cultural tradition or civilization, whether still living or
+          long gone.
+        </dd>
+        <dt className="font-medium tabular-nums text-ink">(iv)</dt>
+        <dd>
+          Is an outstanding example of a type of building, ensemble or landscape that illustrates a
+          significant stage in human history.
+        </dd>
+        <dt className="font-medium tabular-nums text-ink">(v)</dt>
+        <dd>
+          Is an outstanding example of a traditional way of settling or using land or sea, one that represents
+          a culture or a relationship between people and their environment, especially one now vulnerable to
+          irreversible change.
+        </dd>
+        <dt className="font-medium tabular-nums text-ink">(vi)</dt>
+        <dd>
+          Is directly associated with events, living traditions, ideas, beliefs, or artistic and literary
+          works of outstanding universal significance. The Committee prefers to use this criterion together
+          with others.
+        </dd>
+        <dt className="font-medium tabular-nums text-ink">(vii)</dt>
+        <dd>Contains superlative natural phenomena or areas of exceptional natural beauty.</dd>
+        <dt className="font-medium tabular-nums text-ink">(viii)</dt>
+        <dd>
+          Is an outstanding record of a major stage in Earth's history, including the history of life,
+          geological processes and significant landforms.
+        </dd>
+        <dt className="font-medium tabular-nums text-ink">(ix)</dt>
+        <dd>
+          Is an outstanding example of the ecological and biological processes still shaping ecosystems and
+          the plant and animal communities within them.
+        </dd>
+        <dt className="font-medium tabular-nums text-ink">(x)</dt>
+        <dd>
+          Contains the most important habitats for conserving biological diversity where it occurs, including
+          habitats of threatened species.
+        </dd>
+      </dl>
 
       <Heading>Cultural, natural and mixed</Heading>
       <p className="mt-1.5">
-        Cultural heritage covers monuments, groups of buildings and sites. Natural heritage covers natural
-        features, geological formations and natural areas, including the habitat of threatened species. A
-        place that qualifies under both is listed as mixed. The three colors on this map follow that split.
+        The Convention's definitions place every property in a category. Cultural heritage means monuments,
+        groups of buildings and sites. Because those sites include works that combine nature and human effort,
+        cultural landscapes such as rice terraces and vineyards are listed as cultural. Natural heritage means
+        physical, biological and geological features, the habitats of threatened species, and natural areas. A
+        property that satisfies both definitions is mixed. The map's three colors show these three categories.
+      </p>
+      <p className="mt-2">
+        Two more terms appear in site records. A transboundary property crosses a national border and is
+        nominated jointly by the countries involved. A serial property is a group of separate places listed
+        together because, taken as a set, they have a significance that no single one of them has alone.
       </p>
 
-      <Heading>After listing</Heading>
+      <Heading>From nomination to inscription</Heading>
+      <ol className="mt-1.5 list-decimal space-y-1.5 pl-5">
+        <li>
+          <span className="font-medium text-ink">Tentative List.</span> Each country keeps a public list of
+          the places it intends to nominate. A place has to appear there before it can be nominated.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Preliminary Assessment.</span> Before a country puts work
+          into a full nomination, it must ask the Advisory Bodies for an early opinion, based on documents
+          alone, on whether the place has a realistic case for outstanding universal value.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Nomination dossier.</span> The country prepares its formal
+          case and files it with the World Heritage Centre. The case argues for outstanding universal value,
+          states the criteria claimed, gives evidence of integrity and authenticity, and documents the laws
+          and management plans that protect the place.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Expert evaluation.</span> ICOMOS examines cultural
+          nominations, IUCN examines natural ones, and both examine mixed ones. The evaluators usually visit
+          the site, then give the Committee a recommendation. The Committee can depart from that
+          recommendation, and sometimes does.
+        </li>
+        <li>
+          <span className="font-medium text-ink">Committee decision.</span> The Committee has four options. It
+          can inscribe the site, refer the nomination back for more information, defer it for substantial
+          rework, or decline to inscribe it. No place can be listed without its country's consent, and the
+          Committee must consult the country before rejecting its nomination.
+        </li>
+      </ol>
+
+      <Heading>Life on the List</Heading>
       <p className="mt-1.5">
-        Listing brings continuing obligations. Countries report on the condition of their sites, and the
-        Committee can place a site on the List of World Heritage in Danger. The Convention reserves that list
-        for sites facing serious and specific threats, among them armed conflict, natural disasters, large
-        development projects and abandonment, where major work is needed and the country has asked for
-        assistance. The "danger" filter on this map shows these sites.
+        Inscription is the start of an ongoing relationship with the Committee. In six-year reporting cycles
+        that move from region to region, countries report on how their sites are faring. Between those
+        reports, a country is expected to warn the Committee in advance about any plan that could affect a
+        site's value, such as a new highway, a high-rise or a major restoration. When concerns arise, the
+        Committee examines a report on the site's state of conservation and can ask for specific corrective
+        measures.
+      </p>
+      <p className="mt-2">
+        For sites under serious and specific threat, the Committee keeps a second list, the List of World
+        Heritage in Danger. The Convention names the kinds of threats it means, among them war, natural
+        disasters, large-scale development, rapid urban or tourist growth, and abandonment. The list is for
+        places that need major work and for which help has been requested. Placing a site on it is meant to
+        bring in help, and the site comes off once the threats are dealt with. The Historic Centre of Vienna,
+        for example, came off in 2026. The map's "danger" filter shows the sites on the list now.
+      </p>
+      <p className="mt-2">
+        In the most serious cases, the Committee removes a site from the World Heritage List altogether. That
+        has happened three times: to Oman's Arabian Oryx Sanctuary in 2007, Germany's Dresden Elbe Valley in
+        2009 and Liverpool – Maritime Mercantile City in the United Kingdom in 2021.
       </p>
 
-      <Heading>Related conventions</Heading>
+      <Heading>Common misconceptions</Heading>
+      <ul className="mt-1.5 list-disc space-y-1.5 pl-5 marker:text-muted">
+        <li>
+          <span className="font-medium text-ink">"UNESCO owns or runs the sites."</span> It does neither.
+          Listed places remain under the laws and management of the countries where they are.
+        </li>
+        <li>
+          <span className="font-medium text-ink">"Listing comes with money."</span> Very little. The World
+          Heritage Fund, paid for by the States Parties, has about US$4 million a year for the whole system.
+          It goes mostly to technical help, training and emergencies, with priority for sites in danger.
+        </li>
+        <li>
+          <span className="font-medium text-ink">"If it isn't listed, it isn't important."</span> Only a
+          country can nominate places on its own territory, and many places that might qualify have never been
+          nominated. The Convention itself says that a place left off the List may still have outstanding
+          universal value.
+        </li>
+      </ul>
+
+      <Heading>Beyond the World Heritage List</Heading>
       <p className="mt-1.5">
-        UNESCO has other culture conventions that protect different things. They are separate from the World
-        Heritage List.
+        The 1972 Convention is one of several UNESCO treaties on culture. The others cover different ground
+        and work independently of this List.
       </p>
       <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
         <dt className="font-medium tabular-nums text-ink">1954</dt>
-        <dd>Protecting cultural property in armed conflict (the Hague Convention).</dd>
+        <dd>The Hague Convention, which protects cultural property during armed conflict.</dd>
         <dt className="font-medium tabular-nums text-ink">1970</dt>
-        <dd>Preventing the illicit import, export and transfer of ownership of cultural property.</dd>
+        <dd>Measures against the illegal trade in cultural property.</dd>
         <dt className="font-medium tabular-nums text-ink">2001</dt>
-        <dd>Protecting underwater cultural heritage.</dd>
+        <dd>Protection of underwater heritage, from shipwrecks to submerged settlements.</dd>
         <dt className="font-medium tabular-nums text-ink">2003</dt>
-        <dd>Safeguarding intangible cultural heritage, such as traditions and living practices.</dd>
+        <dd>
+          Safeguarding of intangible heritage, such as oral traditions, performing arts, rituals and
+          craftsmanship.
+        </dd>
         <dt className="font-medium tabular-nums text-ink">2005</dt>
-        <dd>Protecting and promoting the diversity of cultural expressions.</dd>
+        <dd>Protection and promotion of the diversity of cultural expressions.</dd>
       </dl>
 
       <div className="mt-6 flex flex-wrap gap-2">
         <ChipLink href="https://whc.unesco.org/en/convention">The Convention</ChipLink>
+        <ChipLink href="https://whc.unesco.org/en/guidelines/">Operational Guidelines</ChipLink>
+        <ChipLink href="https://whc.unesco.org/en/criteria/">Selection criteria</ChipLink>
         <ChipLink href="https://whc.unesco.org/en/nominations/">Nominations</ChipLink>
-        <ChipLink href="https://www.unesco.org/en/world-heritage">UNESCO World Heritage</ChipLink>
+        <ChipLink href="https://whc.unesco.org/en/danger/">World Heritage in Danger</ChipLink>
         <ChipLink href="https://unesco.org/en/legal-affairs/standard-setting/conventions">
           All UNESCO conventions
         </ChipLink>
       </div>
-      <p className="mt-4 text-xs">
-        Summarized from UNESCO's World Heritage Centre. Check the official pages for the current rules.
-      </p>
+
       <div className="mt-6 border-t border-line pt-4">
         <button
           type="button"
