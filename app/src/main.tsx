@@ -8,6 +8,7 @@ import '@fontsource/quicksand/latin-600.css';
 import '@fontsource/quicksand/latin-ext-600.css';
 import '@fontsource/quicksand/latin-700.css';
 import '@fontsource/quicksand/latin-ext-700.css';
+import 'flag-icons/css/flag-icons.min.css';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.markercluster/dist/MarkerCluster.css';
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css';

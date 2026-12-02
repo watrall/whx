@@ -1,3 +1,4 @@
+import { countryFlagCode } from '../lib/countryFlags.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import {
@@ -41,6 +42,12 @@ interface SiteDetailProps {
   onFilterCountry?: (country: string) => void;
   /** Sites inscribed in this year or later get a "New" badge. */
   newFromYear?: number;
+}
+
+/** National flag shown before a country name; decorative, the name is always beside it. */
+function Flag({ name }: { name: string }) {
+  const code = countryFlagCode(name);
+  return code ? <span aria-hidden="true" className={`fi fi-${code} mr-1.5 rounded-[2px]`} /> : null;
 }
 
 export function SiteDetail({
@@ -241,6 +248,7 @@ export function SiteDetail({
               ? site.countries.map((name, index) => (
                   <span key={name}>
                     {index > 0 && ', '}
+                    <Flag name={name} />
                     <button
                       type="button"
                       onClick={() => onFilterCountry(name)}
@@ -252,7 +260,13 @@ export function SiteDetail({
                   </span>
                 ))
               : site.countries.length > 0
-                ? site.countries.join(', ')
+                ? site.countries.map((name, index) => (
+                    <span key={name}>
+                      {index > 0 && ', '}
+                      <Flag name={name} />
+                      {name}
+                    </span>
+                  ))
                 : site.country}
             {site.year !== null && (
               <>
