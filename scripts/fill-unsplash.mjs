@@ -12,7 +12,7 @@ const GALLERY = 'data/gallery.json';
 const OUTPUT = 'data/unsplash.json';
 const CACHE = '.cache/unsplash.json';
 const UNESCO = 'data/unesco.json';
-const EXIT_RATE_LIMITED = 2;
+const SEARCH_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const DEFAULT_BELOW = 4;
 const SEARCH = { orientation: 'landscape', per_page: '30', content_filter: 'high' };
 
@@ -51,32 +51,35 @@ function createClient(key) {
     if (url.origin !== API_ORIGIN) throw new Error(`Refusing to send the API key to ${url.origin}`);
     for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value);
     const response = await fetch(url, { headers });
-    const header = response.headers.get('x-ratelimit-remaining');
-    const remaining = header === null ? Infinity : Number(header);
-    if (response.status === 403 || response.status === 429) return { data: null, remaining: 0 };
-    if (!response.ok) return { data: null, remaining };
-    return { data: await response.json(), remaining };
+    if (!response.ok) {
+      throw new Error(
+        `Unsplash returned ${response.status} for ${url.pathname}. A 403 or 429 means the hourly rate limit was reached; otherwise check UNSPLASH_ACCESS_KEY.`,
+      );
+    }
+    return response.json();
   };
 }
 
-async function searchSite(request, store, number, name) {
-  if (store.searches[number]) return { results: store.searches[number], remaining: Infinity };
-  const response = await request('/search/photos', { ...SEARCH, query: searchTerm(name) });
-  if (!response.data) return null;
-  store.searches[number] = response.data.results.map(slim);
+export function cachedSearch(entry, now = Date.now()) {
+  return entry && now - entry.at < SEARCH_MAX_AGE_MS ? entry.results : null;
+}
+
+async function searchSite(request, store, number, name, retryEmpty) {
+  const cached = cachedSearch(store.searches[number]);
+  if (cached && !(retryEmpty && cached.length === 0)) return cached;
+  const data = await request('/search/photos', { ...SEARCH, query: searchTerm(name) });
+  store.searches[number] = { at: Date.now(), results: data.results.map(slim) };
   await writeJson(CACHE, store);
-  return { results: store.searches[number], remaining: response.remaining };
+  return store.searches[number].results;
 }
 
 async function reportDownloads(picked, results, request, downloaded) {
   for (const entry of picked) {
     if (downloaded.has(entry.id)) continue;
     const photo = results.find((result) => result.id === entry.id);
-    const response = await request(photo.links.download_location);
-    if (!response.data) return false;
+    await request(photo.links.download_location);
     downloaded.add(entry.id);
   }
-  return true;
 }
 
 function downloadLocation(entry) {
@@ -90,14 +93,12 @@ async function backfillDownloads(found, store, request, downloaded) {
   for (const entries of Object.values(found)) {
     for (const entry of entries) {
       if (downloaded.has(entry.id)) continue;
-      const response = await request(downloadLocation(entry));
-      if (!response.data) return false;
+      await request(downloadLocation(entry));
       downloaded.add(entry.id);
     }
     store.downloads = [...downloaded];
     await writeJson(CACHE, store);
   }
-  return true;
 }
 
 async function main() {
@@ -130,44 +131,21 @@ async function main() {
   );
   console.log(`${todo.length} sites need Unsplash photos`);
 
-  if (!(await backfillDownloads(found, store, request, downloaded))) {
-    console.log('Rate limit reached. Run again later to continue.');
-    process.exitCode = EXIT_RATE_LIMITED;
-    return;
-  }
+  await backfillDownloads(found, store, request, downloaded);
 
   let filled = 0;
-  let limited = false;
   for (const number of todo) {
-    const search = await searchSite(request, store, number, names[number]);
-    if (!search) {
-      limited = true;
-      break;
-    }
-    const { results, remaining } = search;
-
+    const results = await searchSite(request, store, number, names[number], retryEmpty);
     const picked = pickUnsplash(results, names[number], PHOTOS_PER_SITE - commonsCount(number));
-    const reported = await reportDownloads(picked, results, request, downloaded);
+    await reportDownloads(picked, results, request, downloaded);
     store.downloads = [...downloaded];
     await writeJson(CACHE, store);
-    if (!reported) {
-      limited = true;
-      break;
-    }
 
     found[number] = picked;
     if (picked.length > 0) filled += 1;
     await writeJson(OUTPUT, found);
-    if (remaining <= 1) {
-      limited = true;
-      break;
-    }
   }
 
-  if (limited) {
-    console.log('Rate limit reached. Run again later to continue.');
-    process.exitCode = EXIT_RATE_LIMITED;
-  }
   console.log(`Added Unsplash photos to ${filled} sites.`);
 }
 

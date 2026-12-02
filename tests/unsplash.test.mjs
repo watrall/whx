@@ -9,6 +9,7 @@ import {
   searchTerm,
   toEntry,
 } from '../scripts/unsplash.mjs';
+import { cachedSearch } from '../scripts/fill-unsplash.mjs';
 
 const photo = (id, extra = {}) => ({
   id,
@@ -74,4 +75,13 @@ test('pickUnsplash takes the most liked relevant photos, within the limit', () =
     picked.map((entry) => entry.id),
     ['high', 'low'],
   );
+});
+
+test('cachedSearch reuses fresh searches and drops stale or unstamped ones', () => {
+  const now = Date.UTC(2026, 11, 2);
+  const day = 24 * 60 * 60 * 1000;
+  assert.equal(cachedSearch(undefined, now), null);
+  assert.deepEqual(cachedSearch({ at: now - 5 * day, results: [] }, now), []);
+  assert.equal(cachedSearch({ at: now - 31 * day, results: [{ id: 'a' }] }, now), null);
+  assert.equal(cachedSearch([{ id: 'a' }], now), null);
 });

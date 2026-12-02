@@ -90,7 +90,7 @@ Each site's gallery is written at build time to its own small file, `data/galler
 
 - `node scripts/build-gallery.mjs` builds `data/gallery.json` and rewrites `data/photos.json`. It is slow, so a monthly workflow runs it with `--refresh`. Run it yourself with no flags to fill in sites that have no entry yet.
 - `data/photo-overrides.json` replaces a site's Wikidata photo (`photos`) or bars files from its gallery (`hide`), keyed by UNESCO number.
-- `node scripts/fill-unsplash.mjs` tops up sites that Commons covers thinly from Unsplash and writes `data/unsplash.json`. It needs a free API key as `UNSPLASH_ACCESS_KEY`, in the environment or an uncommitted `.env` file. Only photos whose Unsplash description, tags or location name the site are kept, and each is credited to the photographer and to Unsplash with links.
+- `node scripts/fill-unsplash.mjs` tops up sites that Commons covers thinly from Unsplash and writes `data/unsplash.json`. It needs an Unsplash Access Key as `UNSPLASH_ACCESS_KEY`, in the environment or an uncommitted `.env` file. Only photos whose Unsplash description, tags or location name the site are kept, and each is credited to the photographer and to Unsplash with links. Flags: `--below <n>` (only sites with fewer than n Commons photos, default 4), `--only <numbers>` (comma-separated UNESCO numbers), and `--retry-empty` (search again for sites that came back empty). A monthly workflow runs it with `--retry-empty`. See [Unsplash access](#unsplash-access-demo-and-production-keys) for keys, limits and the approval process.
 
 ### Image coverage and where each source falls short
 
@@ -102,10 +102,52 @@ No single source has good photographs of every World Heritage Site. The pipeline
 
 **Wikipedia articles** fill the sites that still have fewer than four photos. The pipeline reads the images used in the site's article in every language edition and ranks each image by how many editions use it. Of the 74 sites that qualified, 19 gained photos. The others have no linked article, or their articles only use maps, diagrams and images too small to show.
 
-**Unsplash** has an API with a free demo tier limited to 50 requests an hour, and production access needs an application and review. Its search is loose, so a photo is kept only when its description, tags or location name the site. That filter is strict and it has to be. In a first pass over the 40 sites with the fewest photos, 37 returned nothing relevant. Unsplash works for famous places and does very little for obscure ones, which are the sites that need help. Its photos live in their own file, `data/unsplash.json`, and the site shows them only when that file is deployed.
+**Unsplash** has a free API, and the repo uses it to top up sites that the layers above leave thin. Its search is loose, so a photo is kept only when its description, tags or location name the site. That filter is strict and it has to be. In a first pass over the 40 sites with the fewest photos, 37 returned nothing relevant, and when the script was rerun with production access many of the remaining sites came back with no results at all. Unsplash works for famous places and does very little for obscure ones, which are the sites that need help. Its photos live in their own file, `data/unsplash.json`, and the site shows them only when that file is deployed. How the key, the limits and the approval work is covered in the next section.
 
 **Flickr** does not issue API keys to free accounts. Programmatic access requires a paid Pro subscription. Many institutions publish photographs on Flickr under permissive licences or public domain labels, but a free, non-commercial project cannot retrieve them through the API. That largely cancels out the benefit of those licences.
 
 About 97 percent of sites show two or more photos and about 95 percent show four or more. Thirty-one sites show a single photo or none. They are small or obscure places with no usable image in any source, and their cards fall back to the lead photo or the site type icon.
+
+### Unsplash access: demo and production keys
+
+Unsplash issues API keys per application, and every new application starts in **demo mode**. The code is the same in both modes. Unsplash raises the limits on the same Access Key once the application is approved.
+
+|                 | Demo                                    | Production                                                    |
+| --------------- | --------------------------------------- | ------------------------------------------------------------- |
+| Requests / hour | 50                                      | Higher. This project's key reports 1,000 (see below).         |
+| How you get it  | Create an application. It is immediate. | Apply from the application's page. Unsplash reviews it.      |
+| Key             | Access Key, plus a Secret Key you never use here | The same Access Key, upgraded in place. Nothing to change in `.env`. |
+| Intended for    | Development and testing                 | A public site or app                                          |
+
+Approval depends on following Unsplash's API rules. The repo meets them as follows:
+
+- **Credit the photographer and Unsplash, with links.** Every Unsplash photo shows the photographer's name linked to their Unsplash profile and an "Unsplash" link, both with `utm_source=whx&utm_medium=referral` (`components/PhotoChrome.tsx`, `toEntry` in `scripts/unsplash.mjs`). Change `whx` if you fork the project to run your own application.
+- **Trigger the download endpoint.** When a photo is chosen, the script calls the photo's `download_location` URL so the photographer's download count goes up. It records which photos it has reported in `.cache/unsplash.json` so it never reports one twice, and it reports any that are in `data/unsplash.json` but not yet in that cache.
+- **Hotlink the images.** Photos are served from `images.unsplash.com`, not copied. The URLs keep their `ixid` parameter, and the site only adds size parameters (`w`, `q`, `fm`, `fit`). The Content Security Policy in `app/public/_headers` allows that host in `img-src`.
+- **Keep the key private.** The browser never calls the API. Only the offline script does, and it refuses to send the key to any origin except `https://api.unsplash.com`. The variable has no `VITE_` prefix, so Vite does not put it in the shipped JavaScript.
+
+#### How to get production access
+
+1. Sign in at [unsplash.com/developers](https://unsplash.com/developers) and create an application from [your applications page](https://unsplash.com/oauth/applications). Read and accept the [API terms](https://unsplash.com/api-terms). The new application starts in demo mode, and its page shows an **Access Key** and a **Secret Key**.
+2. Copy the Access Key into `.env` as `UNSPLASH_ACCESS_KEY` (see `.env.example`). The Secret Key is for OAuth flows this project does not use, so leave it out.
+3. Build and run the pipeline in demo mode first, so you can show that it works: `node scripts/fill-unsplash.mjs`. At 50 requests an hour a full pass takes several runs, and that is the main reason to apply.
+4. Open the application's page and choose to apply for production. The form asks what the application does and how it meets the [API guidelines](https://unsplash.com/documentation). Expect to show the photographer credit. The card header (`PhotoChrome.tsx`) is where it appears.
+5. Wait for the review. When it is approved, Unsplash upgrades the same application and key. There is no new string. You can confirm it by reading the `x-ratelimit-limit` header from any API response:
+
+   ```sh
+   node --env-file=.env -e "const r = await fetch('https://api.unsplash.com/photos/random', { headers: { Authorization: 'Client-ID ' + process.env.UNSPLASH_ACCESS_KEY } }); console.log(r.headers.get('x-ratelimit-limit'), r.headers.get('x-ratelimit-remaining'))"
+   ```
+
+   This project's key went from 50 to 1,000 requests an hour. Limits are Unsplash's to set and can change, so trust the header over this page. Full details are in Unsplash's [documentation](https://unsplash.com/documentation#rate-limiting).
+
+#### If you clone or fork this repo
+
+- You do not need a key to run or build the site. `data/unsplash.json` is committed, with its attribution data, so the app shows Unsplash photos without calling the API. You only need a key to refresh that file.
+- If you refresh it, register your own application. Do not reuse another project's key, and change the `utm_source` value in `scripts/unsplash.mjs` and `PhotoChrome.tsx` to your application's name.
+- Demo mode is enough to try it. At 50 requests an hour the script stops with an error when it hits the limit, and a later run resumes from its cache.
+- The script stops on any failed Unsplash response and prints the status code, so a wrong key, a revoked key and a rate limit are never mistaken for empty results.
+- Searches are cached in `.cache/unsplash.json` for 30 days. Sites that came back empty are searched again with `--retry-empty`, because Unsplash can add photos later. `.cache` is not committed.
+- In GitHub Actions, store the key as the repository secret `UNSPLASH_ACCESS_KEY` (Settings, Secrets and variables, Actions). Never commit it, never put it in a file other than `.env`, and rotate it in the Unsplash dashboard if it is ever exposed.
+- A monthly workflow, `.github/workflows/update-unsplash.yml`, runs the script with `--retry-empty` and commits any change to `data/unsplash.json`. It fails until that secret exists.
 
 Push-to-deploy runs through Cloudflare Workers Builds on every push to `main`.
