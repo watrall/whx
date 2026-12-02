@@ -32,18 +32,6 @@ An independent, map-first explorer for UNESCO World Heritage Sites. It puts ever
 - A phone layout with a search pill, filter chips, a bottom tray that holds the timeline and the list, and large touch targets, separate from the desktop layout.
 - Keyboard shortcuts, screen-reader labels, visible focus and reduced-motion support.
 
-## Development
-
-`npm run dev` starts the app locally. `npm run check` runs the same steps as the Check workflow on GitHub, which are the type check, ESLint with the React hooks and accessibility rules, a Prettier format check, the unit tests and a production build. `npm run format` rewrites files to the Prettier style.
-
-The app serves everything itself. The typeface (Quicksand) and the map pin icons are bundled, so a visit contacts only the map tile servers and the photo hosts. The `_headers` file in `app/public` sets a Content Security Policy that allows exactly those hosts, plus the usual headers against framing and content sniffing. A new image or tile host has to be added to the `img-src` list there before it will load.
-
-### Keys
-
-Copy `.env.example` to `.env` in the repo root and fill it in. Atlas, the default map style, needs no key. Streets needs `VITE_CARTO_KEY` and Satellite needs `VITE_ARCGIS_TOKEN`; a style whose key is missing is left out of the style picker. These two are read at build time and end up in the shipped JavaScript, so restrict each key to your domain at the provider. On Cloudflare, set them as build variables under the Worker's Settings, Builds. `UNSPLASH_ACCESS_KEY` is only for the photo script.
-
-The GitHub Actions workflows pin each action to a commit hash.
-
 ### Links
 
 The open site lives in the path and the filters live in the query string, for example `/site/87-chartres-cathedral?types=cultural&years=1980-1999`. Only the number after `/site/` matters, so a link with a wrong or missing slug still opens the right site and the address bar corrects itself. Opening or closing a site adds a history entry, so the Back button works. Changing a filter or stepping between sites does not. A shared saved list is `/?list=274,87,148`. Links made before this format, which kept everything after a `#`, still open and are rewritten on load. Cloudflare serves the app for every path through `not_found_handling` in `wrangler.jsonc`, and the data files are fetched from absolute paths for the same reason. That also means the app has to be served from the root of its domain.
@@ -139,15 +127,3 @@ Approval depends on following Unsplash's API rules. The repo meets them as follo
    ```
 
    This project's key went from 50 to 1,000 requests an hour. Limits are Unsplash's to set and can change, so trust the header over this page. Full details are in Unsplash's [documentation](https://unsplash.com/documentation#rate-limiting).
-
-#### If you clone or fork this repo
-
-- You do not need a key to run or build the site. `data/unsplash.json` is committed, with its attribution data, so the app shows Unsplash photos without calling the API. You only need a key to refresh that file.
-- If you refresh it, register your own application. Do not reuse another project's key, and change the `utm_source` value in `scripts/unsplash.mjs` and `PhotoChrome.tsx` to your application's name.
-- Demo mode is enough to try it. At 50 requests an hour the script stops with an error when it hits the limit, and a later run resumes from its cache.
-- The script stops on any failed Unsplash response and prints the status code, so a wrong key, a revoked key and a rate limit are never mistaken for empty results.
-- Searches are cached in `.cache/unsplash.json` for 30 days. Sites that came back empty are searched again with `--retry-empty`, because Unsplash can add photos later. `.cache` is not committed.
-- In GitHub Actions, store the key as the repository secret `UNSPLASH_ACCESS_KEY` (Settings, Secrets and variables, Actions). Never commit it, never put it in a file other than `.env`, and rotate it in the Unsplash dashboard if it is ever exposed.
-- The monthly `.github/workflows/update-gallery.yml` runs the Commons build, then this script with `--retry-empty`, and commits any change to `data/unsplash.json` with the gallery files. Without the secret the Unsplash step fails and the run is marked failed, but the Commons results are still committed.
-
-Push-to-deploy runs through Cloudflare Workers Builds on every push to `main`.
