@@ -22,13 +22,20 @@ jobs:
         run: npm ci
 
       - name: Fetch photos from Wikimedia Commons
+        id: commons
         run: node scripts/build-gallery.mjs --refresh
 
+      - name: Fetch photos from Unsplash
+        env:
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: node scripts/fill-unsplash.mjs --retry-empty
+
       - name: Commit refreshed galleries
+        if: ${{ !cancelled() && steps.commons.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/gallery.json data/photos.json
+          git add data/gallery.json data/photos.json data/unsplash.json
           if git diff --staged --quiet; then
             echo "No gallery changes."
           else

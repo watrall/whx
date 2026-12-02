@@ -90,7 +90,7 @@ Each site's gallery is written at build time to its own small file, `data/galler
 
 - `node scripts/build-gallery.mjs` builds `data/gallery.json` and rewrites `data/photos.json`. It is slow, so a monthly workflow runs it with `--refresh`. Run it yourself with no flags to fill in sites that have no entry yet.
 - `data/photo-overrides.json` replaces a site's Wikidata photo (`photos`) or bars files from its gallery (`hide`), keyed by UNESCO number.
-- `node scripts/fill-unsplash.mjs` tops up sites that Commons covers thinly from Unsplash and writes `data/unsplash.json`. It needs an Unsplash Access Key as `UNSPLASH_ACCESS_KEY`, in the environment or an uncommitted `.env` file. Only photos whose Unsplash description, tags or location name the site are kept, and each is credited to the photographer and to Unsplash with links. Flags: `--below <n>` (only sites with fewer than n Commons photos, default 4), `--only <numbers>` (comma-separated UNESCO numbers), and `--retry-empty` (search again for sites that came back empty). A monthly workflow runs it with `--retry-empty`. See [Unsplash access](#unsplash-access-demo-and-production-keys) for keys, limits and the approval process.
+- `node scripts/fill-unsplash.mjs` tops up sites that Commons covers thinly from Unsplash and writes `data/unsplash.json`. It needs an Unsplash Access Key as `UNSPLASH_ACCESS_KEY`, in the environment or an uncommitted `.env` file. Only photos whose Unsplash description, tags or location name the site are kept, and each is credited to the photographer and to Unsplash with links. Flags: `--below <n>` (only sites with fewer than n Commons photos, default 4), `--only <numbers>` (comma-separated UNESCO numbers), and `--retry-empty` (search again for sites that came back empty). The monthly gallery workflow runs it with `--retry-empty` after the Commons build. See [Unsplash access](#unsplash-access-demo-and-production-keys) for keys, limits and the approval process.
 
 ### Image coverage and where each source falls short
 
@@ -148,6 +148,6 @@ Approval depends on following Unsplash's API rules. The repo meets them as follo
 - The script stops on any failed Unsplash response and prints the status code, so a wrong key, a revoked key and a rate limit are never mistaken for empty results.
 - Searches are cached in `.cache/unsplash.json` for 30 days. Sites that came back empty are searched again with `--retry-empty`, because Unsplash can add photos later. `.cache` is not committed.
 - In GitHub Actions, store the key as the repository secret `UNSPLASH_ACCESS_KEY` (Settings, Secrets and variables, Actions). Never commit it, never put it in a file other than `.env`, and rotate it in the Unsplash dashboard if it is ever exposed.
-- A monthly workflow, `.github/workflows/update-unsplash.yml`, runs the script with `--retry-empty` and commits any change to `data/unsplash.json`. It fails until that secret exists.
+- The monthly `.github/workflows/update-gallery.yml` runs the Commons build, then this script with `--retry-empty`, and commits any change to `data/unsplash.json` with the gallery files. Without the secret the Unsplash step fails and the run is marked failed, but the Commons results are still committed.
 
 Push-to-deploy runs through Cloudflare Workers Builds on every push to `main`.
