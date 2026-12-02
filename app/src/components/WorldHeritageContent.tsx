@@ -19,35 +19,38 @@ export function IntroPane() {
   return (
     <div className="pb-4">
       <p className="text-[15px] leading-relaxed text-ink">
-        In 1972, 130 member states attended the 17th session of the UNESCO General Conference.  Among their priorities 
-        was the creation and adoption of measures to protect natual and cultural heritage.  They argued that natural and cultural heritage, raegardless of where it is located, belongs to all of is and is therefor
-        our collective responsabilitey to protect and preserve it for future generations.  The result of this meeting was the The 1972 Convention Concerning the Protection of the World Cultural and Natural Heritage.   
-        The The most recognizable part of the 1972 Conention was the World Heritage List."
+        In 1972, 130 member states attended the 17th session of the UNESCO General Conference. Among their
+        priorities was the creation and adoption of measures to protect natural and cultural heritage. They
+        argued that natural and cultural heritage, regardless of where it is located, belongs to all of us,
+        and that it is therefore our collective responsibility to protect and preserve it for future
+        generations. The result of this meeting was the 1972 Convention Concerning the Protection of the World
+        Cultural and Natural Heritage. The most recognizable part of the 1972 Convention was the World
+        Heritage List.
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
         <li>
-         The World Heritage List records places that the World Heritage Committee has judged to have
-    "outstanding universal value": significance so exceptional that it crosses national borders and
-    matters to present and future generations of all humanity. It now includes more than 1,200
-    cultural, natural, and mixed sites in over 170 countries.
+          The World Heritage List records places that the World Heritage Committee has judged to have
+          "outstanding universal value": significance so exceptional that it crosses national borders and
+          matters to present and future generations of all humanity. It now includes more than 1,200 cultural,
+          natural, and mixed sites in over 170 countries.
         </li>
         <li>
-          A site can be listed only if the country where it lies nominates it and consents to its listing.
-    It is then listed under one or more of ten criteria, six cultural and four natural. The criteria
-    say what makes each site outstanding, so two sites that look alike may be on the List for very
-    different reasons.
+          A site can be listed only if the country where it lies nominates it and consents to its listing. It
+          is then listed under one or more of ten criteria, six cultural and four natural. The criteria say
+          what makes each site outstanding, so two sites that look alike may be on the List for very different
+          reasons.
         </li>
         <li>
-           Listing recognizes a place as heritage that belongs to all the peoples of the world, and the
-    international community shares a duty to help protect it. The site remains under the sovereignty
-    of the country where it lies, and that country has the main responsibility for protecting and
-    caring for it.
+          Listing recognizes a place as heritage that belongs to all the peoples of the world, and the
+          international community shares a duty to help protect it. The site remains under the sovereignty of
+          the country where it lies, and that country has the main responsibility for protecting and caring
+          for it.
         </li>
         <li>
           The List is neither fixed nor complete. A site facing serious threats, such as armed conflict,
-    natural disaster, or uncontrolled development, can be placed on the List of World Heritage in
-    Danger. A site that loses the qualities it was listed for can be removed. A place that isn't on
-    the List may still have outstanding universal value.
+          natural disaster, or uncontrolled development, can be placed on the List of World Heritage in
+          Danger. A site that loses the qualities it was listed for can be removed. A place that isn't on the
+          List may still have outstanding universal value.
         </li>
       </ul>
       <div className="mt-5 flex flex-wrap gap-2">
