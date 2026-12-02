@@ -19,13 +19,12 @@ export function IntroPane() {
   return (
     <div className="pb-4">
       <p className="text-[15px] leading-relaxed text-ink">
-        In 1972, 130 member states attended the 17th session of the UNESCO General Conference. Among their
-        priorities was the creation and adoption of measures to protect natural and cultural heritage. They
-        argued that natural and cultural heritage, regardless of where it is located, belongs to all of us,
-        and that it is therefore our collective responsibility to protect and preserve it for future
-        generations. The result of this meeting was the 1972 Convention Concerning the Protection of the World
-        Cultural and Natural Heritage. The most recognizable part of the 1972 Convention was the World
-        Heritage List.
+        In 1972, 130 member states attended the 17th annual session of the UNESCO General Conference. Among
+        their priorities was the creation and adoption of measures to protect natural and cultural heritage.
+        They argued that heritage, regardless of where it is located, belongs to all of us, and that it was
+        our collective responsibility to protect and preserve it for future generations. The result of this
+        meeting was the 1972 Convention Concerning the Protection of the World Cultural and Natural Heritage.
+        The most recognizable part of the 1972 Convention was the World Heritage List.
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
         <li>

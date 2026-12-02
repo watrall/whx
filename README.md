@@ -107,3 +107,5 @@ No single source has good photographs of every World Heritage Site. The pipeline
 **Flickr** does not issue API keys to free accounts. Programmatic access requires a paid Pro subscription. Many institutions publish photographs on Flickr under permissive licences or public domain labels, but a free, non-commercial project cannot retrieve them through the API. That largely cancels out the benefit of those licences.
 
 About 97 percent of sites show two or more photos and about 95 percent show four or more. Thirty-one sites show a single photo or none. They are small or obscure places with no usable image in any source, and their cards fall back to the lead photo or the site type icon.
+
+Push-to-deploy runs through Cloudflare Workers Builds on every push to `main`.
